@@ -35,3 +35,9 @@ CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
 # sanoTTS-jp (ニューラル TTS)。重みは flash の sanotts 領域、arena 176 KB は PSRAM。
 # PSRAM のあるボードで有効 (cores3 と同じ)。無効ビルドでは取得/書き込みを断る。
 CONFIG_JTTS_ENABLE_SANOTTS=y
+
+# Gemini Live audio needs ~64 KB/s on one TCP connection. With the default
+# 5760-byte window that requires a round trip below ~90 ms, which Wi-Fi modem
+# sleep + BLE coexistence do not guarantee. Mailbox = WND / MSS + 2.
+CONFIG_LWIP_TCP_WND_DEFAULT=23040
+CONFIG_LWIP_TCP_RECVMBOX_SIZE=18
